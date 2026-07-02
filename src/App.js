@@ -1,31 +1,35 @@
-import requests from './api/requests';
+import { Outlet, Route, Routes } from 'react-router-dom';
 import './App.css';
-import Banner from './components/Banner';
 import Footer from './components/Footer';
 import Nav from './components/Nav';
-import Row from './components/Row';
+import MainPage from './pages/MainPage';
+import DetailPage from './pages/DetailPage';
+import SearchPage from './pages/SearchPage';
 
+
+const Layout = () => {
+    return(
+        <div>
+            <Nav />
+
+            <Outlet />
+
+            <Footer />
+        </div>
+    )
+}
 function App() {
-  return (
-    <div className="App">
-      <Nav />
-      <Banner />
-
-      <Row
-        title = "NETFLIX ORIGINALS"
-        id = "NO"
-        fetchURL = {requests.fetchNetflixOriginals}
-        isLargeRow
-      />
-
-      <Row title = "Trending Now" id = "TN" fetchURL = {requests.fetchTrending}/>
-      <Row title = "Top Rated" id = "TR" fetchURL = {requests.fetchTopRated}/>
-      <Row title = "Action Movies" id = "AM" fetchURL = {requests.fetchActionMovies}/>
-      <Row title = "Comedy Movies" id = "CM" fetchURL = {requests.fetchComedyMovies}/>
-
-      <Footer />
-    </div>
-  );
+    return (
+        <div className="App">
+            <Routes>
+                <Route path='/' element={<Layout />}>
+                    <Route index element={<MainPage />} />
+                    <Route path=':movieId' element={<DetailPage />} />
+                    <Route path='search' element={<SearchPage />} />
+                </Route>
+            </Routes>
+        </div>
+    );
 }
 
 export default App;
